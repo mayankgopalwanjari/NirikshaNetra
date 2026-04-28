@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Object Interaction Dashboard</title>
+    <!-- Google Fonts for Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Particles -->
+    <div id="particles-bg"></div>
+
+    <!-- Top Floating Status Bar -->
+    <header class="status-bar glass-panel">
+        <div class="status-item">
+            <span class="label">System:</span>
+            <span id="fps-counter" class="value">0 FPS</span>
+        </div>
+        <div class="status-item">
+            <span class="label">Webcam:</span>
+            <span id="webcam-status" class="value status-warning">Waiting...</span>
+        </div>
+        <div class="status-item">
+            <span class="label">AI Model:</span>
+            <span id="model-status" class="value status-warning">Loading...</span>
+        </div>
+        <div class="status-item detected-list">
+            <span class="label">Seeing:</span>
+            <span id="detected-objects-list" class="value">None</span>
+        </div>
+        <div class="controls">
+            <button id="toggle-pause-btn" class="glass-btn pulse-glow">Pause Detection</button>
+            <button id="toggle-boxes-btn" class="glass-btn">Hide BBoxes</button>
+        </div>
+    </header>
+
+    <main class="dashboard-layout">
+        <!-- Left Side: Camera & Detection View -->
+        <section class="camera-section">
+            <div class="video-container">
+                <video id="webcam" autoplay playsinline muted></video>
+                <canvas id="canvas"></canvas>
+                <!-- Loading overlay -->
+                <div id="loading-overlay" class="loading-overlay glass-panel">
+                    <div class="spinner"></div>
+                    <h2>Initializing Smart AI Engine</h2>
+                    <p>Loading COCO-SSD Model & Webcam...</p>
+                </div>
+            </div>
+            
+            <div id="detection-history" class="glass-panel history-panel">
+                <h3>Detection History</h3>
+                <ul id="history-list"></ul>
+            </div>
+        </section>
+
+        <!-- Right Side: Action Panels -->
+        <aside class="action-section" id="action-panels-container">
+            <!-- Glass Cards will be injected here via JS or styled conditionally -->
+            
+            <div id="panel-person" class="action-card glass-panel hidden">
+                <div class="icon green-pulse"></div>
+                <div class="content">
+                    <h4>User Present</h4>
+                    <p>System active and monitoring.</p>
+                </div>
+            </div>
+
+            <div id="panel-cell-phone" class="action-card glass-panel alert hidden">
+                <div class="icon red-pulse"></div>
+                <div class="content">
+                    <h4>Distraction Alert</h4>
+                    <p>Cell phone detected. Stay focused!</p>
+                </div>
+            </div>
+
+            <div id="panel-bottle" class="action-card glass-panel info hidden">
+                <div class="icon blue-pulse"></div>
+                <div class="content">
+                    <h4>Hydration Reminder</h4>
+                    <p>Great job keeping water nearby.</p>
+                </div>
+            </div>
+
+            <div id="panel-laptop" class="action-card glass-panel code hidden">
+                <div class="icon cyan-pulse"></div>
+                <div class="content">
+                    <h4>Coding Mode Engaged</h4>
+                    <p>Initializing development environment.</p>
+                </div>
+            </div>
+
+            <div id="panel-book" class="action-card glass-panel study hidden">
+                <div class="icon yellow-pulse"></div>
+                <div class="content">
+                    <h4>Study Mode</h4>
+                    <p>Timer: <span class="study-time">00:00</span></p>
+                </div>
+            </div>
+
+            <div id="panel-cup" class="action-card glass-panel break hidden">
+                <div class="icon orange-pulse"></div>
+                <div class="content">
+                    <h4>Break Reminder</h4>
+                    <p>Time for a coffee break?</p>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- TensorFlow.js and COCO-SSD Models -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd"></script>
+    <script src="script.js"></script>
+</body>
+</html>
